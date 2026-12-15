@@ -1,0 +1,17 @@
+name = "gilbertpollak"
+version = "3.0.0"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "GilbertPollak"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

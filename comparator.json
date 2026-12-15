@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SteinerRatio.theorem_one",
+    "SteinerRatio.mst_attained",
+    "SteinerRatio.smt_attained",
+    "SteinerRatio.mst_pos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,160 @@
+version: v0.4
+
+project:
+  name: "The Steiner ratio of the Euclidean plane is √3/2"
+  description: >-
+    For every finite set of at least two points in the Euclidean plane, the length
+    of a Steiner minimal tree is at least √3/2 times the length of a minimum
+    spanning tree. Every equilateral triangle of positive side length attains
+    equality. Thus the planar Steiner ratio has minimum √3/2. The proof first
+    establishes an inequality for marked vertices of a triangulated disk, using
+    bottleneck distances computed on the full vertex set. Lifting a planar network
+    to such a disk then gives the sharp bound. The formalization also proves
+    attainment of both tree costs for nonempty sets and positivity of the
+    spanning cost for sets of at least two points.
+  authors: ["Adam Henriksson"]
+  responsible_maintainers: ["Adam Henriksson"]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: ["51M16", "05C05", "90C27"]
+
+sources:
+  - title: "The Steiner ratio of the Euclidean plane is √3/2"
+    authors: ["Adam Henriksson"]
+    id: "https://doi.org/10.5281/zenodo.25219998"
+    type: paper
+    location: "Version 3, Theorem 1 (p. 2), Theorem 2 (p. 3), §§2–8 and the verification note (p. 23)"
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      Theorem 1 is the principal statement. The marked disk inequality of
+      Theorem 2 is an intermediate result. The same deposit contains the
+      Lean 4.19.0 sources from which this Lean 4.35.0 development is adapted.
+  - title: "Steiner Minimal Trees"
+    authors: ["E. N. Gilbert", "H. O. Pollak"]
+    id: "https://doi.org/10.1137/0116001"
+    type: paper
+    location: "SIAM Journal on Applied Mathematics 16 (1968), 1–29"
+    relationship: background
+    note: "The original planar extremal problem for the two tree lengths."
+  - title: "A proof of the Gilbert–Pollak conjecture on the Steiner ratio"
+    authors: ["D.-Z. Du", "F. K. Hwang"]
+    id: "https://doi.org/10.1007/BF01758755"
+    type: paper
+    location: "Algorithmica 7 (1992), 121–135"
+    relationship: background
+    note: "The triangular lattice reduction motivates the extremal argument."
+  - title: "The Steiner ratio Gilbert–Pollak conjecture is still open (Clarification statement)"
+    authors: ["A. O. Ivanov", "A. A. Tuzhilin"]
+    id: "https://doi.org/10.1007/s00453-011-9508-3"
+    type: paper
+    location: "Algorithmica 62 (2012), 630–632"
+    relationship: background
+    note: "Discussion of the gap in the earlier polygon argument."
+  - title: "Geometric Steiner minimal trees"
+    authors: ["P. O. de Wet"]
+    id: "https://hdl.handle.net/10500/1981"
+    type: other
+    location: "PhD thesis, University of South Africa, 2008, §6.4 and Chapter 7, Conjecture 7.6"
+    relationship: background
+    note: "Intrinsic distances on a surface and the case in which all vertices are marked."
+  - title: "Towards Solving the Gilbert–Pollak Conjecture via Large Language Models"
+    authors: ["Yisi Ke", "Tianyu Huang", "Yankai Shu", "Di He", "Jingchu Gai", "Liwei Wang"]
+    id: "https://proceedings.mlr.press/v306/ke26a.html"
+    type: paper
+    location: "Proceedings of Machine Learning Research 306 (2026), 56442–56498"
+    relationship: background
+    note: "A lower bound of 0.8559."
+  - title: "The Steiner ratio is at least 0.8564"
+    authors: ["Tejasvi Singh Tomar"]
+    id: "https://hexagonmath.org/2611.00379v2"
+    type: paper
+    location: "Theorem 1.1 and §7"
+    relationship: background
+    note: "A lower bound by a local configuration argument."
+  - title: "On the Steiner ratio conjecture of Gilbert and Pollak"
+    authors: ["Ji Zeng"]
+    id: "https://hexagonmath.org/2612.01790v1"
+    type: paper
+    relationship: background
+    note: "A separate proposed proof of the same inequality. No result from this paper is assumed."
+
+related_formalizations:
+  - id: "https://zenodo.org/records/25219998"
+    relationship: adapts
+    note: "The v3 Lean sources are reorganized into modules, with the original statement and audit adapted for Comparator."
+  - id: "https://zenodo.org/records/25132127"
+    relationship: supersedes
+    note: "v2 · 2026-12-12 17:21:07.344376 UTC"
+  - id: "https://github.com/tejasvi/steiner-ratio-bound/tree/99f1d7369809171ee9d495ba15c58fa4e2d3cc59"
+    relationship: independent
+    note: >-
+      The Lean certificate for 0.8564 gives the geometric conclusion under
+      hypotheses H1–H3. The present proof uses neither those hypotheses nor
+      the certificate.
+
+status:
+  scope: >-
+    Theorem 1 in the Euclidean plane, with unrestricted finite sets of additional
+    vertices, and the attainment and positivity results in the verification note.
+    The minimum and the infimum of the ratio are both identified. There is no
+    classification of all equality cases.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SteinerRatio.theorem_one
+      file: Solution.lean
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: other
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        AI assistance in the mathematical research, programs and manuscript
+        drafting. The principal AI contribution to the proof came from this
+        model, as reported on p. 23 of v3.
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Port to Lean 4.35.0, division into modules, preparation of the
+        Challenge and Solution, metadata, exposition and local checks.
+  notes: "The version 3 deposit is the source for both the mathematics and the Lean development."
+
+fidelity:
+  divergences: >-
+    No known difference in the assertion of Theorem 1. The proof uses a
+    pseudometric for degenerate faces and marks every lifted network vertex
+    lying over a terminal. The map on marks is surjective. The auxiliary
+    marked polygon theorem in Lean treats nonempty markings. Empty markings
+    have zero cost by the convention of the paper.
+
+review:
+  status: unchecked
+  notes: >-
+    Independent mathematical review remains pending. The local build, axiom
+    checks, comparison of exports and kernel replay are described in
+    VERIFICATION.md. They do not constitute human review.
+
+alignment:
+  namespace: SteinerRatio
+  statements:
+    - source: "Theorem 1, all four clauses of TheoremOne"
+      lean: SteinerRatio.theorem_one
+      module: Solution
+      status: proved
+    - source: "Existence of a minimum spanning tree for a nonempty terminal set"
+      lean: SteinerRatio.mst_attained
+      module: Solution
+      status: proved
+    - source: "Existence of a Steiner minimal tree for a nonempty terminal set"
+      lean: SteinerRatio.smt_attained
+      module: Solution
+      status: proved
+    - source: "Positivity of the denominator for at least two terminals"
+      lean: SteinerRatio.mst_pos
+      module: Solution
+      status: proved
