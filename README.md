@@ -61,19 +61,23 @@ Multiplication by $\sqrt{3}/2\gt 0$ gives the displayed form of Theorem 1. The p
 
 The intermediate disk theorem uses a pseudometric for degenerate faces and assumes a nonempty set of marks. For the empty marking both costs are zero by convention. In §8 the paper chooses one lift per terminal. The Lean proof marks all labels on the lifted network that develop to terminals. Surjectivity on the marks suffices for the comparison. The auxiliary network cost counts repeated edge occurrences. Passing to a spanning tree cannot increase length, and the converse representation recovers both tree infima. These conventions leave the planar statement unchanged.
 
+## Versions
+
+| Zenodo record | Record created (UTC) | Lean 4 proof |
+| --- | --- | --- |
+| [v1](https://zenodo.org/records/25110118) | 2026-12-12 02:00:18.484578 | No |
+| [v2](https://zenodo.org/records/25132127) | 2026-12-12 17:21:07.344376 | Yes |
+| [v3](https://zenodo.org/records/25219998) | 2026-12-15 03:07:52.439590 | Yes |
+
+The present formalization follows the marked disk argument in [v3](https://doi.org/10.5281/zenodo.25219998).
+
 ## Mathematical context
 
 [Gilbert and Pollak (1968)](https://doi.org/10.1137/0116001) formulated the extremal problem for the two tree lengths. [Du and Hwang (1992)](https://doi.org/10.1007/BF01758755) proposed a reduction to the triangular lattice. A difficulty arises when a tree splits at a terminal, since a polygon associated with a component can extend outside the original polygon. [Ivanov and Tuzhilin (2012)](https://doi.org/10.1007/s00453-011-9508-3) discuss the gap. The intrinsic treatment follows [de Wet (2008), Chapter 7](https://hdl.handle.net/10500/1981). Allowing an arbitrary marking and computing the bottleneck distances on the entire disk address the splitting step.
 
-[Ke et al. (2026)](https://proceedings.mlr.press/v306/ke26a.html) and [Tomar (2026)](https://hexagonmath.org/2611.00379v2) obtained lower bounds of $0.8559$ and $0.8564$ by local estimates. [Tomar’s Lean development](https://github.com/tejasvi/steiner-ratio-bound/tree/99f1d7369809171ee9d495ba15c58fa4e2d3cc59) checks a certificate and derives the latter bound under geometric hypotheses. [Zeng (2026)](https://hexagonmath.org/2612.01790v1) gives a separate proposed proof of the sharp inequality. The proof here develops the marked disk argument of [v3](https://doi.org/10.5281/zenodo.25219998) without importing any of those results.
+[Ke et al. (2026)](https://proceedings.mlr.press/v306/ke26a.html) and [Tomar (2026)](https://hexagonmath.org/2611.00379v2) obtained lower bounds of $0.8559$ and $0.8564$ by local estimates. [Tomar’s Lean development](https://github.com/tejasvi/steiner-ratio-bound/tree/99f1d7369809171ee9d495ba15c58fa4e2d3cc59) checks a certificate and derives the latter bound under geometric hypotheses.
 
-## Versions
-
-| Zenodo record | Record created (UTC) |
-| --- | --- |
-| [v3](https://zenodo.org/records/25219998) | 2026-12-15 03:07:52.439590 |
-| [v2](https://zenodo.org/records/25132127) | 2026-12-12 17:21:07.344376 |
-| [v1](https://zenodo.org/records/25110118) | 2026-12-12 02:00:18.484578 |
+Ji Zeng’s [*On the Steiner ratio conjecture of Gilbert and Pollak*](https://hexagonmath.org/2612.01790v1), posted on Hexagon on 13 December 2026, gives a separate proposed proof of the sharp inequality.
 
 ## Formalization and review
 
