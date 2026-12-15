@@ -38,14 +38,17 @@ sources:
     type: paper
     location: "Zenodo v1 · 2026-12-12 02:00:18.484578 UTC"
     relationship: other
-    note: "Version 1 of the preprint, without a Lean proof."
+    note: "Theorem 2 (p. 2) states the marked disk inequality. This version contains no Lean proof."
   - title: "Marked vertices on flat disks and the Gilbert–Pollak Steiner ratio"
     authors: ["Adam Henriksson"]
     id: "https://doi.org/10.5281/zenodo.25132127"
     type: paper
     location: "Zenodo v2 · 2026-12-12 17:21:07.344376 UTC"
     relationship: other
-    note: "Version 2 of the preprint, with a Lean 4 proof."
+    note: >-
+      Theorem 2 (p. 2) states the marked disk inequality. The Lean 4 proof
+      accompanies this version. The files GilbertPollak.lean and Replay.lean
+      are identical in the v2 and v3 archives.
   - title: "Steiner Minimal Trees"
     authors: ["E. N. Gilbert", "H. O. Pollak"]
     id: "https://doi.org/10.1137/0116001"

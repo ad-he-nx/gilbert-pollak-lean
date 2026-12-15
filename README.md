@@ -69,7 +69,7 @@ The intermediate disk theorem uses a pseudometric for degenerate faces and assum
 | [v2](https://zenodo.org/records/25132127) | 2026-12-12 17:21:07.344376 | Yes |
 | [v3](https://zenodo.org/records/25219998) | 2026-12-15 03:07:52.439590 | Yes |
 
-The present formalization follows the marked disk argument in [v3](https://doi.org/10.5281/zenodo.25219998).
+All three versions state the marked disk inequality as Theorem 2. The v2 and v3 archives contain identical copies of the main proof file, `GilbertPollak.lean`, and the kernel replay file, `Replay.lean`. The present formalization adapts the Lean project deposited with [v3](https://doi.org/10.5281/zenodo.25219998).
 
 ## Mathematical context
 
