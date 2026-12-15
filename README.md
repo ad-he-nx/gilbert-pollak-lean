@@ -9,19 +9,19 @@
 Let $P$ be a finite subset of the Euclidean plane. Write $M(P)$ for the minimum length of a spanning tree on $P$. Allowing additional vertices gives the Steiner cost
 
 $$
-S(P) = \inf\{ M(Q) \mid P \subseteq Q \subseteq \mathbb R^2,\ Q \text{ finite}\}.
+S(P) = \inf\lbrace M(Q) \mid P \subseteq Q \subseteq \mathbb R^2,\ Q \text{ finite}\rbrace.
 $$
 
 **Theorem 1.** For every such $P$ with $|P|\ge 2$,
 
 $$
-S(P) \ge \frac{\sqrt{3}}{2}\,M(P).
+S(P) \ge \frac{\sqrt{3}}{2} M(P).
 $$
 
-For the three vertices of an equilateral triangle of side $s>0$, the costs are $M(P)=2s$ and $S(P)=\sqrt{3}\,s$. Two sides form a minimum spanning tree. The three segments from the centre to the vertices realize the Steiner minimum. Consequently,
+For the three vertices of an equilateral triangle of side $s\gt 0$, the costs are $M(P)=2s$ and $S(P)=\sqrt{3}s$. Two sides form a minimum spanning tree. The three segments from the centre to the vertices realize the Steiner minimum. Consequently,
 
 $$
-\min_{\substack{P\subseteq\mathbb R^2\text{ finite} \\ |P|\ge 2}}
+\min_{P\subseteq\mathbb R^2,\ 2\le |P|\lt\infty}
 \frac{S(P)}{M(P)} = \frac{\sqrt{3}}{2}.
 $$
 
@@ -38,9 +38,9 @@ The following declarations in the `SteinerRatio` namespace are compared against 
 | `theorem_one` | The inequality $M(P)\le (2/\sqrt{3})S(P)$, the two equilateral costs and equality, attainment of the minimum ratio, and the value of its infimum. |
 | `mst_attained` | Every nonempty finite terminal set admits a tree attaining $M(P)$. |
 | `smt_attained` | For every nonempty finite terminal set, some finite superset admits a tree attaining $S(P)$. |
-| `mst_pos` | For at least two terminals, $M(P)>0$, so the quotient has positive denominator. |
+| `mst_pos` | For at least two terminals, $M(P)\gt 0$, so the quotient has positive denominator. |
 
-Multiplication by $\sqrt{3}/2>0$ gives the displayed form of Theorem 1. The proof also gives `best_constant`, an equivalent formulation using only connected graphs and trees. The only hypotheses in the principal result concern the terminal set and, in the equality clause, the three side lengths. No geometric lemma enters as an axiom.
+Multiplication by $\sqrt{3}/2\gt 0$ gives the displayed form of Theorem 1. The proof also gives `best_constant`, an equivalent formulation using only connected graphs and trees. The only hypotheses in the principal result concern the terminal set and, in the equality clause, the three side lengths. No geometric lemma enters as an axiom.
 
 ## Proof
 
